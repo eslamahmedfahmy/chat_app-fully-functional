@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:chat_app_fully_functional/models/models.dart';
 import 'package:chat_app_fully_functional/utils/date_time.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 
 //Different users profile screens

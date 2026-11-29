@@ -5,7 +5,7 @@ import 'package:chat_app_fully_functional/models/message.dart';
 import 'package:chat_app_fully_functional/models/models.dart';
 import 'package:chat_app_fully_functional/utils/date_time.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 
 class ChatUserCard extends StatefulWidget {
@@ -52,7 +52,6 @@ class _ChatUserCardState extends State<ChatUserCard> {
             if (list.isNotEmpty) {
               _message = list[0];
             }
-            ;
 
             return ListTile(
               leading: ClipRRect(

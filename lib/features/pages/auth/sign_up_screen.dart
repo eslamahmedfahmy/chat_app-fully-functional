@@ -2,11 +2,11 @@ import 'package:chat_app_fully_functional/api/apis.dart';
 import 'package:chat_app_fully_functional/features/pages/auth/login_screen.dart';
 import 'package:chat_app_fully_functional/utils/dialoges.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:form_field_validator/form_field_validator.dart';
 
 class SignUPScreen extends StatefulWidget {
-  const SignUPScreen({Key? key}) : super(key: key);
+  const SignUPScreen({super.key});
 
   @override
   State<SignUPScreen> createState() => _SignUPScreenState();
@@ -22,7 +22,7 @@ class _SignUPScreenState extends State<SignUPScreen> {
 
   final _formKey = GlobalKey<FormState>();
 
-  signUp() async {
+  Future<void> signUp() async {
     final isValid = _formKey.currentState!.validate();
 
     if (isValid) {
@@ -31,7 +31,7 @@ class _SignUPScreenState extends State<SignUPScreen> {
     }
   }
 
-  registerUser() async {
+  Future<void> registerUser() async {
     setState(() {
       isLoading = true;
     });
@@ -40,6 +40,7 @@ class _SignUPScreenState extends State<SignUPScreen> {
           .createUserWithEmailAndPassword(
           email: email.text, password: password.text)
           .then((value) {
+        if (!mounted) return;
 
         setState(() {
           isLoading = false;
@@ -50,6 +51,7 @@ class _SignUPScreenState extends State<SignUPScreen> {
           email: email.text,
           name: username.text,
         ).then((value) {
+          if (!mounted) return;
           Dialogues.successDialogue(context, "Email Registered Successfully");
           Navigator.pushAndRemoveUntil(
             context,
@@ -61,6 +63,7 @@ class _SignUPScreenState extends State<SignUPScreen> {
         });
       });
     } on FirebaseAuthException catch (e) {
+      if (!mounted) return;
       if (e.code == 'email-already-in-use') {
         setState(() {
           isLoading = false;
@@ -68,12 +71,11 @@ class _SignUPScreenState extends State<SignUPScreen> {
         Dialogues.errorDialogue(
             context, "The account already exists for that email");
       }
-    } catch (e) {
     }
   }
 
   //Password validation
-  String? passValidation(value) {
+  String? passValidation(String? value) {
     if (value == null || value.isEmpty) {
       return " Password is required";
     } else if (value.length < 6) {
@@ -135,7 +137,7 @@ class _SignUPScreenState extends State<SignUPScreen> {
                         TextFormField(
                           controller: username,
                           validator: RequiredValidator(
-                              errorText: "Username is required"),
+                              errorText: "Username is required").call,
                           keyboardType: TextInputType.emailAddress,
                           decoration: InputDecoration(
                               floatingLabelBehavior:
@@ -157,7 +159,7 @@ class _SignUPScreenState extends State<SignUPScreen> {
                               RequiredValidator(errorText: "Email is required"),
                               EmailValidator(errorText: "Not a valid Email"),
                             ],
-                          ),
+                          ).call,
                           keyboardType: TextInputType.emailAddress,
                           decoration: InputDecoration(
                             floatingLabelBehavior: FloatingLabelBehavior.always,
@@ -192,7 +194,7 @@ class _SignUPScreenState extends State<SignUPScreen> {
                         TextFormField(
                           controller: phone,
                           validator: RequiredValidator(
-                              errorText: "Number is required"),
+                              errorText: "Number is required").call,
                           keyboardType: TextInputType.phone,
                           decoration: InputDecoration(
                             floatingLabelBehavior: FloatingLabelBehavior.always,

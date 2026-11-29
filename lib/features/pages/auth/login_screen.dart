@@ -6,13 +6,13 @@ import 'package:chat_app_fully_functional/features/pages/auth/sign_up_screen.dar
 import 'package:chat_app_fully_functional/features/pages/home_screen/homepage.dart';
 import 'package:chat_app_fully_functional/utils/dialoges.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:form_field_validator/form_field_validator.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({Key? key}) : super(key: key);
+  const LoginScreen({super.key});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -26,7 +26,7 @@ class _LoginScreenState extends State<LoginScreen> {
   // SharedPreferences? loginData;
   // bool? newUser;
 
-  login(String email1, pass1) async {
+  Future<void> login(String email1, pass1) async {
     setState(() {
       isLoading = true;
     });
@@ -65,7 +65,7 @@ class _LoginScreenState extends State<LoginScreen> {
     // } else {}
   }
 
-  String? passValidation(value) {
+  String? passValidation(String? value) {
     if (value == null || value.isEmpty) {
       return " password is required";
     } else if (value.length < 5) {
@@ -111,7 +111,7 @@ class _LoginScreenState extends State<LoginScreen> {
     });
   }
 
-  handleWithGoogle() {
+  void handleWithGoogle() {
     EasyLoading.show(status: 'Loading...');
     signInWithGoogle().then((user) {
       EasyLoading.showSuccess('Login successful');
@@ -199,7 +199,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               RequiredValidator(errorText: "Email is required"),
                               EmailValidator(errorText: "Not a valid Email"),
                             ],
-                          ),
+                          ).call,
                           keyboardType: TextInputType.emailAddress,
                           decoration: InputDecoration(
                             floatingLabelBehavior: FloatingLabelBehavior.always,

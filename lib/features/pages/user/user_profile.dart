@@ -5,7 +5,7 @@ import 'package:chat_app_fully_functional/features/pages/auth/login_screen.dart'
 import 'package:chat_app_fully_functional/models/models.dart';
 import 'package:chat_app_fully_functional/utils/dialoges.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
 
 class UserProfile extends StatefulWidget {
@@ -38,7 +38,8 @@ class _UserProfileState extends State<UserProfile> {
 
             // FirebaseAuth.instance.signOut();
             await Apis.updateActiveStatus(false);
-            Apis.ProgressIndicator(context);
+            if (!context.mounted) return;
+            Apis.showProgressIndicator(context);
             FirebaseAuth.instance.signOut();
             // await Apis.auth.signOut();
             // await GoogleSignIn().signOut();
@@ -186,6 +187,7 @@ class _UserProfileState extends State<UserProfile> {
                       if (_formkey.currentState!.validate()) {
                         _formkey.currentState!.save();
                         Apis.updateUserProfile().then((value) {
+                          if (!context.mounted) return;
                           Dialogues.successDialogue(
                               context, "Updated Successfully");
                           Navigator.pushReplacement(
@@ -257,6 +259,7 @@ class _UserProfileState extends State<UserProfile> {
                         // Pick an image
                         final XFile? image =
                         await picker.pickImage(source: ImageSource.gallery);
+                        if (!context.mounted) return;
                         if (image != null) {
                           setState(() {});
                           getImage = image.path;
@@ -283,6 +286,7 @@ class _UserProfileState extends State<UserProfile> {
                         // Pick an image
                         final XFile? image =
                         await picker.pickImage(source: ImageSource.camera);
+                        if (!context.mounted) return;
                         if (image != null) {
                           setState(() {});
                           getImage = image.path;

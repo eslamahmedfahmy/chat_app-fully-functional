@@ -1,0 +1,20 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+.pub-cache/
+.pub/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Local secrets and generated Firebase config
+GoogleService-Info.plist
+lib/firebase_options.dart
+android/key.properties
+*.jks
+*.keystore

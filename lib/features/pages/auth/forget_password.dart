@@ -1,11 +1,11 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:form_field_validator/form_field_validator.dart';
 
 class ForgotScreen extends StatefulWidget {
   const ForgotScreen({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   State<ForgotScreen> createState() => _ForgotScreenState();
@@ -15,16 +15,18 @@ class _ForgotScreenState extends State<ForgotScreen> {
   final _formkey = GlobalKey<FormState>();
   var emailcontroller = TextEditingController();
 
-  Future resetPassword() async {
+  Future<void> resetPassword() async {
     try {
       await FirebaseAuth.instance
           .sendPasswordResetEmail(email: emailcontroller.text);
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text("Password sent to that email"),
         backgroundColor: Colors.green,
         behavior: SnackBarBehavior.floating,
       ));
-    } on FirebaseAuthException catch (e) {
+    } on FirebaseAuthException {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text("No user found for that email"),
         backgroundColor: Colors.red.shade400,
@@ -80,7 +82,7 @@ class _ForgotScreenState extends State<ForgotScreen> {
                     //   email = value;
                     // },
                     validator:
-                    RequiredValidator(errorText: "Email is required"),
+                    RequiredValidator(errorText: "Email is required").call,
                   ),
                   const SizedBox(
                     height: 14,

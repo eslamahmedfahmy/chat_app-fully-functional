@@ -4,7 +4,7 @@ import 'package:chat_app_fully_functional/api/apis.dart';
 import 'package:chat_app_fully_functional/models/message.dart';
 import 'package:chat_app_fully_functional/utils/date_time.dart';
 import 'package:chat_app_fully_functional/utils/dialoges.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter/services.dart';
 import 'package:saver_gallery/saver_gallery.dart';
@@ -259,6 +259,7 @@ class _MessageCardState extends State<MessageCard> {
                     await Clipboard.setData(
                         ClipboardData(text: widget.msg.msg ?? ''))
                         .then((value) {
+                      if (!mounted) return;
                       //for hiding bottom sheet
                       Navigator.pop(context);
 
@@ -324,6 +325,7 @@ class _MessageCardState extends State<MessageCard> {
                     name: 'Delete Message',
                     onTap: () async {
                       await Apis.deleteMessage(widget.msg).then((value) {
+                        if (!mounted) return;
                         //for hiding bottom sheet
                         Navigator.pop(context);
                       });

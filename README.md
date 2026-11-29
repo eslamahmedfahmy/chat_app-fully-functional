@@ -60,13 +60,25 @@ flutter pub get
 flutter run
 ```
 
+## Tests
+
+```bash
+flutter test
+```
+
+Unit tests cover the Message and ChatUser models and the date formatting helpers. They do not need Firebase.
+
 ## Push notifications
 
 The app no longer holds a server key. Deploy the function in `functions/` (`firebase deploy --only functions`, needs the Blaze plan) so a new message triggers an FCM push using the receiver's saved token.
 
 ## Status
 
-Verified: `flutter analyze` has 0 errors, web build runs, sign-up, add contact and sending/reading a message work against Firestore. Not verified: Android/iOS builds, push delivery, Google Sign-In, image upload.
+Verified: `flutter analyze` reports no issues, `flutter test` passes, web build runs, sign-up, add contact and sending/reading a message work against Firestore. Not verified: Android/iOS builds, push delivery, Google Sign-In, image upload.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
 
 ## Author
 

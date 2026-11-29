@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'package:chat_app_fully_functional/models/message.dart';
@@ -6,8 +5,7 @@ import 'package:chat_app_fully_functional/models/models.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 
 class Apis {
@@ -16,12 +14,13 @@ class Apis {
   static FirebaseStorage storage = FirebaseStorage.instance;
 
   static User get user => auth.currentUser!;
-  static void ProgressIndicator(context) async {
+  static Future<void> showProgressIndicator(BuildContext context) {
     return showDialog(
-        context: context,
-        builder: (_) => Center(
-          child: CircularProgressIndicator(),
-        ));
+      context: context,
+      builder: (_) => const Center(
+        child: CircularProgressIndicator(),
+      ),
+    );
   }
 
   //for getting firebase token
@@ -29,11 +28,11 @@ class Apis {
 
   static Future<void> getFirebaseMessagingToken() async {
     await fMessaging.requestPermission();
-    await fMessaging.getToken().then((t) {
-      if (t != null) {
-        me.pushToken = t;
-      }
-    });
+
+    // firebase_messaging 17 replaced getToken() with register() plus the
+    // onRegistered stream, so listen before registering.
+    fMessaging.onRegistered.listen((token) => me.pushToken = token);
+    await fMessaging.register();
     // for handling foreground messages
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       log('Got a message whilst in the foreground!');
