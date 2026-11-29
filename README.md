@@ -9,7 +9,7 @@ A one-to-one chat app built with Flutter and Firebase. Users sign up with email,
   <img src="docs/screenshots/conversation.png" width="190" alt="Conversation">
 </p>
 
-_Screenshots are from the web build running against a real Firebase project._
+_Screenshots are from the web build (`flutter build web`) running against a real Firebase project, with two demo accounts._
 
 ## Features
 
@@ -49,7 +49,7 @@ Firestore layout: `users/{uid}`, `users/{uid}/my_users/{contactUid}`, `chats/{co
 ## Getting started
 
 1. Create a Firebase project. Enable Authentication (Email/Password) and Cloud Firestore.
-2. Add your Android/iOS app and put your own `google-services.json` / `GoogleService-Info.plist` in place (use `flutterfire configure` for web).
+2. Add your Android/iOS app and put your own `google-services.json` / `GoogleService-Info.plist` in place. For web, replace the values in `lib/firebase_options.dart` with your own project's web config (or run `flutterfire configure`).
 3. Firestore rules: allow reads and writes only for signed-in users, for example `allow read, write: if request.auth != null;`. Tighten per collection before going public.
 4. Run:
 

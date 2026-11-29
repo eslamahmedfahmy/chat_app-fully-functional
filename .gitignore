@@ -14,7 +14,6 @@ build/
 
 # Local secrets and generated Firebase config
 GoogleService-Info.plist
-lib/firebase_options.dart
 android/key.properties
 *.jks
 *.keystore
