@@ -8,7 +8,7 @@ import 'package:chat_app_fully_functional/utils/date_time.dart';
 import 'package:chat_app_fully_functional/widgets/message_card.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
 
 
@@ -173,10 +173,11 @@ class _ChatScreenState extends State<ChatScreen> {
                   Expanded(
                     child: TextField(
                       onTap: () {
-                        if (showEmoji)
+                        if (showEmoji) {
                           setState(() {
                             showEmoji = !showEmoji;
                           });
+                        }
                       },
                       controller: _textController,
                       textInputAction: TextInputAction.newline,

@@ -2,6 +2,9 @@
 
 A one-to-one chat app built with Flutter and Firebase. Users sign up with email, add a contact by email, and exchange messages in real time through Cloud Firestore.
 
+[![CI](https://github.com/eslamahmedfahmy/chat_app-fully-functional/actions/workflows/flutter.yml/badge.svg)](https://github.com/eslamahmedfahmy/chat_app-fully-functional/actions/workflows/flutter.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 <p>
   <img src="docs/screenshots/sign_up.png" width="190" alt="Sign up">
   <img src="docs/screenshots/login.png" width="190" alt="Login">
@@ -64,10 +67,28 @@ flutter run
 
 The app no longer holds a server key. Deploy the function in `functions/` (`firebase deploy --only functions`, needs the Blaze plan) so a new message triggers an FCM push using the receiver's saved token.
 
+## Tests
+
+```bash
+flutter test
+flutter analyze
+```
+
+8 unit and widget tests cover the message and user models (JSON round trip, defaults for missing fields) and the date helpers. The Firebase screens are not covered by automated tests because they need a live Firebase project.
+
 ## Status
 
-Verified: `flutter analyze` has 0 errors, web build runs, sign-up, add contact and sending/reading a message work against Firestore. Not verified: Android/iOS builds, push delivery, Google Sign-In, image upload.
+Verified:
+- `flutter analyze` reports no issues and `flutter test` passes (8 tests).
+- CI (`.github/workflows/flutter.yml`) runs analyze, test and a debug APK build, plus a syntax check of the Cloud Function.
+- Earlier manual run of the web build against a real Firebase project: sign-up, add contact, and sending and reading a message worked in Firestore.
+
+Not verified: iOS and desktop builds, push delivery, Google Sign-In, image upload, and a run on a physical Android device. The Android build is only checked by CI.
 
 ## Author
 
 **Eslam Fahmy** · [LinkedIn](https://www.linkedin.com/in/eslam-ahmed-fahmy-340220202)
+
+## License
+
+[MIT](LICENSE)

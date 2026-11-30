@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'package:chat_app_fully_functional/models/message.dart';
@@ -6,8 +5,7 @@ import 'package:chat_app_fully_functional/models/models.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 
 class Apis {
@@ -16,8 +14,8 @@ class Apis {
   static FirebaseStorage storage = FirebaseStorage.instance;
 
   static User get user => auth.currentUser!;
-  static void ProgressIndicator(context) async {
-    return showDialog(
+  static void showProgressIndicator(BuildContext context) {
+    showDialog<void>(
         context: context,
         builder: (_) => Center(
           child: CircularProgressIndicator(),
@@ -29,6 +27,7 @@ class Apis {
 
   static Future<void> getFirebaseMessagingToken() async {
     await fMessaging.requestPermission();
+    // ignore: deprecated_member_use
     await fMessaging.getToken().then((t) {
       if (t != null) {
         me.pushToken = t;

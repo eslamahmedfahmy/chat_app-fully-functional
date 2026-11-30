@@ -19,24 +19,20 @@ class Message {
   Message.fromJson(Map<String, dynamic> json) {
     toId = json['toId'].toString();
     formId = json['formId'].toString();
-    ;
     msg = json['msg'].toString();
-    ;
     read = json['read'].toString();
-    ;
     type = json['type'].toString() == Type.image.name ? Type.image : Type.text;
     sent = json['sent'].toString();
-    ;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['toId'] = this.toId;
-    data['formId'] = this.formId;
-    data['msg'] = this.msg;
-    data['read'] = this.read;
-    data['type'] = this.type!.name;
-    data['sent'] = this.sent;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['toId'] = toId;
+    data['formId'] = formId;
+    data['msg'] = msg;
+    data['read'] = read;
+    data['type'] = type!.name;
+    data['sent'] = sent;
     return data;
   }
 }
