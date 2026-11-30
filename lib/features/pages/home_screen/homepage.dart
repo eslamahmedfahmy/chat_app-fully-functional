@@ -5,8 +5,8 @@ import 'package:chat_app_fully_functional/models/models.dart';
 import 'package:chat_app_fully_functional/utils/dialoges.dart';
 import 'package:chat_app_fully_functional/widgets/chat_user_card.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 
@@ -263,6 +263,7 @@ class _HomePageState extends State<HomePage> {
               onPressed: () async {
                 if (email.isNotEmpty) {
                   await Apis.addChatUser(email).then((value) {
+                    if (!mounted) return;
                     Navigator.pop(context);
                     if (!value) {
                       Dialogues.errorDialogue(context, "User Not Exist");

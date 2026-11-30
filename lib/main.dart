@@ -1,6 +1,6 @@
 import 'dart:developer';
 import 'package:chat_app_fully_functional/features/pages/splash_screen/splash_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_notification_channel/flutter_notification_channel.dart';

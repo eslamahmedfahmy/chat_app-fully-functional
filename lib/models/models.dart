@@ -27,22 +27,22 @@ class ChatUser {
     createdAt = json['created_at'] ?? "";
     lastActive = json['last_active'] ?? "";
     id = json['id'] ?? "";
-    isOnline = json['is_online'] ?? "";
+    isOnline = json['is_online'] ?? false;
     email = json['email'] ?? "";
     pushToken = json['push_token'] ?? "";
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['image'] = this.image;
-    data['name'] = this.name;
-    data['about'] = this.about;
-    data['created_at'] = this.createdAt;
-    data['last_active'] = this.lastActive;
-    data['id'] = this.id;
-    data['is_online'] = this.isOnline;
-    data['email'] = this.email;
-    data['push_token'] = this.pushToken;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['image'] = image;
+    data['name'] = name;
+    data['about'] = about;
+    data['created_at'] = createdAt;
+    data['last_active'] = lastActive;
+    data['id'] = id;
+    data['is_online'] = isOnline;
+    data['email'] = email;
+    data['push_token'] = pushToken;
     return data;
   }
 }
