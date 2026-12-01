@@ -263,7 +263,7 @@ class _MessageCardState extends State<MessageCard> {
                       //for hiding bottom sheet
                       Navigator.pop(context);
 
-                      Dialogues.successDialogue(context, 'Text Copied!');
+                      Dialogues.toast('Text Copied!');
                     });
                   })
                   :

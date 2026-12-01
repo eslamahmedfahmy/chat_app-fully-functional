@@ -33,7 +33,7 @@ _Screenshots are from the web build running against a real Firebase project._
 | Database | cloud_firestore |
 | Storage | firebase_storage |
 | Notifications | firebase_messaging + Cloud Function |
-| Other | image_picker, emoji_picker_flutter, cached_network_image, saver_gallery, intl |
+| Other | image_picker, emoji_picker_flutter, cached_network_image, saver_gallery, intl (date formatting), fluttertoast (copy/save toasts), shared_preferences (remembers the last login email, never the password), cupertino_icons |
 
 ## Project structure
 
@@ -74,12 +74,12 @@ flutter test
 flutter analyze
 ```
 
-8 unit and widget tests cover the message and user models (JSON round trip, defaults for missing fields) and the date helpers. The Firebase screens are not covered by automated tests because they need a live Firebase project.
+15 unit and widget tests cover the message and user models (JSON round trip, defaults for missing fields), the date helpers, the remembered login email and the toast helper. The Firebase screens are not covered by automated tests because they need a live Firebase project.
 
 ## Status
 
 Verified:
-- `flutter analyze` reports no issues and `flutter test` passes (8 tests).
+- `flutter analyze` reports no issues and `flutter test` passes (15 tests).
 - CI (`.github/workflows/flutter.yml`) runs analyze, test and a debug APK build, plus a syntax check of the Cloud Function.
 - Earlier manual run of the web build against a real Firebase project: sign-up, add contact, and sending and reading a message worked in Firestore.
 

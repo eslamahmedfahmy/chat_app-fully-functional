@@ -1,3 +1,4 @@
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:material_ui/material_ui.dart';
 
 class Dialogues {
@@ -15,5 +16,10 @@ class Dialogues {
       backgroundColor: Colors.red.shade400,
       behavior: SnackBarBehavior.floating,
     ));
+  }
+
+  /// Short native toast for quick confirmations such as "Text Copied!".
+  static Future<bool?> toast(String message) {
+    return Fluttertoast.showToast(msg: message);
   }
 }
