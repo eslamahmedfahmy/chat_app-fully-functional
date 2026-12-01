@@ -71,4 +71,20 @@ void main() {
       expect(text.startsWith('Last seen today'), isFalse);
     });
   });
+
+  testWidgets('every month gets its short English name', (tester) async {
+    await withContext(tester, (context) {
+      const names = [
+        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+      ];
+      for (var m = 1; m <= 12; m++) {
+        final text = MyDateUtil.getLastMessageTime(
+          context: context,
+          time: ms(DateTime(2020, m, 5, 12)),
+        );
+        expect(text, '5 ${names[m - 1]}');
+      }
+    });
+  });
 }

@@ -5,6 +5,7 @@ import 'package:chat_app_fully_functional/features/pages/auth/forget_password.da
 import 'package:chat_app_fully_functional/features/pages/auth/sign_up_screen.dart';
 import 'package:chat_app_fully_functional/features/pages/home_screen/homepage.dart';
 import 'package:chat_app_fully_functional/utils/dialoges.dart';
+import 'package:chat_app_fully_functional/utils/login_prefs.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -23,8 +24,6 @@ class _LoginScreenState extends State<LoginScreen> {
   TextEditingController password = TextEditingController();
   final _formKey = GlobalKey<FormState>();
   bool isLoading = false;
-  // SharedPreferences? loginData;
-  // bool? newUser;
 
   Future<void> login(String email1, pass1) async {
     setState(() {
@@ -34,6 +33,7 @@ class _LoginScreenState extends State<LoginScreen> {
     try {
       await Apis.auth.signInWithEmailAndPassword(
           email: email1.trim(), password: pass1);
+      await LoginPrefs.saveEmail(email1);
       if (!mounted) return;
       Navigator.pushAndRemoveUntil(
         context,
@@ -46,9 +46,6 @@ class _LoginScreenState extends State<LoginScreen> {
         isLoading = false;
       });
 
-      // loginData!.setBool("login", false);
-      // loginData!.setString("username", email.text);
-      // loginData!.setString("password", password.text);
     } on FirebaseAuthException catch (e) {
       setState(() {
         isLoading = false;
@@ -77,33 +74,15 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
-  // late SharedPreferences loginDataa;
-  // late String userName;
-  // late String pass;
-
-  // void checkIfLogin() async {
-  // loginData = await SharedPreferences.getInstance();
-
-  //   newUser = (loginDataa.getBool("login") ?? true);
-  //   print(newUser);
-  //   if (newUser == false) {
-  //     loginData = await SharedPreferences.getInstance();
-  //     setState(() {
-  //       userName = loginDataa.getString("username").toString();
-  //       pass = loginDataa.getString("password").toString();
-  //     });
-  //     login(
-  //       userName,
-  //       pass,
-  //     );
-  //   }
-  // }
   Timer? _timer;
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     // checkIfLogin();
+    LoginPrefs.readEmail().then((saved) {
+      if (mounted && saved != null && email.text.isEmpty) email.text = saved;
+    });
     EasyLoading.addStatusCallback((status) {
       if (status == EasyLoadingStatus.dismiss) {
         _timer?.cancel();
