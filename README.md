@@ -81,6 +81,7 @@ flutter analyze
 Verified:
 - `flutter analyze` reports no issues and `flutter test` passes (15 tests).
 - CI (`.github/workflows/flutter.yml`) runs analyze, test and a debug APK build, plus a syntax check of the Cloud Function.
+- The Android build pins the NDK to 27.3.13750724, the version the GitHub Actions runner image ships, so CI never downloads an NDK.
 - Earlier manual run of the web build against a real Firebase project: sign-up, add contact, and sending and reading a message worked in Firestore.
 
 Not verified: iOS and desktop builds, push delivery, Google Sign-In, image upload, and a run on a physical Android device. The Android build is only checked by CI.
