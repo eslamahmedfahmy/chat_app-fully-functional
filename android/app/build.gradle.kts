@@ -17,7 +17,12 @@ if (keystorePropertiesFile.exists()) {
 android {
     namespace = "com.example.chat_app_fully_functional"
     compileSdk = 37
-    ndkVersion = flutter.ndkVersion
+    // Pin the NDK to the version the GitHub Actions runner image already ships
+    // (27.3.13750724 on both the 24.04 and 26.04 images). Flutter's default
+    // (28.2.13676358) is not preinstalled, so every build downloaded ~700 MB of
+    // NDK; on 2026-12-01 that download came back corrupt and broke the build.
+    // This app has no native Android code, so the NDK version does not affect the APK.
+    ndkVersion = "27.3.13750724"
 
     compileOptions {
         isCoreLibraryDesugaringEnabled = true
