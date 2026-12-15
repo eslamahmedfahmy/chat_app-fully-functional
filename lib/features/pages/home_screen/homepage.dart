@@ -61,24 +61,12 @@ class _HomePageState extends State<HomePage> {
         },
         child: Scaffold(
           floatingActionButton: FloatingActionButton(
-            onPressed: () async {},
-            child: IconButton(
-              onPressed: () async {
-                _addChatUserDialog();
-                // print("Logout");
-                // await Apis.auth.signOut();
-                // // await GoogleSignIn().signOut();
-                // Navigator.pushAndRemoveUntil(
-                //   context,
-                //   MaterialPageRoute(
-                //     builder: (BuildContext context) => LoginScreen(),
-                //   ),
-                //   (route) => false,
-                // );
-              },
-              icon: Icon(
-                Icons.add_comment,
-              ),
+            // The tap handler belongs on the button itself: a nested IconButton
+            // only receives taps on the icon itself, which makes the button feel
+            // dead everywhere else on its surface.
+            onPressed: _addChatUserDialog,
+            child: Icon(
+              Icons.add_comment,
             ),
           ),
           appBar: AppBar(
