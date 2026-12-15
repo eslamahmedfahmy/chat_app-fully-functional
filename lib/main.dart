@@ -1,7 +1,9 @@
 import 'dart:developer';
 import 'package:chat_app_fully_functional/features/pages/splash_screen/splash_screen.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:chat_app_fully_functional/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:flutter_notification_channel/flutter_notification_channel.dart';
 import 'package:flutter_notification_channel/notification_importance.dart';
@@ -18,13 +20,19 @@ void main() async {
     statusBarColor: Colors.white, // status bar color
   ));
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
-  var result = await FlutterNotificationChannel().registerNotificationChannel(
-      description: 'For Showing Message Notification',
-      id: 'chats',
-      importance: NotificationImportance.IMPORTANCE_HIGH,
-      name: 'Chats');
-  log('\nNotification Channel Result: $result');
+  // Web has no google-services.json, so it gets the registered web app config.
+  await Firebase.initializeApp(
+    options: kIsWeb ? DefaultFirebaseOptions.web : null,
+  );
+  // The notification channel plugin is Android-only.
+  if (!kIsWeb) {
+    var result = await FlutterNotificationChannel().registerNotificationChannel(
+        description: 'For Showing Message Notification',
+        id: 'chats',
+        importance: NotificationImportance.IMPORTANCE_HIGH,
+        name: 'Chats');
+    log('\nNotification Channel Result: $result');
+  }
   runApp(const MyApp());
   // configLoading();
 }
