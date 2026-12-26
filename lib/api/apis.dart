@@ -26,6 +26,10 @@ class Apis {
 
   static Future<void> getFirebaseMessagingToken() async {
     await fMessaging.requestPermission();
+    // getToken() is deprecated in favour of register()/onRegistered, but that
+    // pair reports the Firebase Installation ID, not the FCM token this app
+    // stores and sends pushes to. Keep the token call until the backend moves.
+    // ignore: deprecated_member_use
     await fMessaging.getToken().then((t) {
       if (t != null) {
         me.pushToken = t;
