@@ -22,11 +22,8 @@ class ChatScreen extends StatefulWidget {
 }
 
 class _ChatScreenState extends State<ChatScreen> {
-  //for storing all messages
   List<Message> userChatList = [];
-  //for emoji
   bool showEmoji = false;
-  //for check if image is uploaded or not
   bool _isUploading = false;
 
   final _textController = TextEditingController();
@@ -68,24 +65,16 @@ class _ChatScreenState extends State<ChatScreen> {
                       stream: Apis.getAllChats(widget.user),
                       builder: (context, snapshot) {
                         switch (snapshot.connectionState) {
-                        //if data is loading
                           case ConnectionState.waiting:
                           case ConnectionState.none:
                             return Center(child: SizedBox());
-                        //if some and all data loaded
                           case ConnectionState.active:
                           case ConnectionState.done:
-                          // final data = snapshot.data?.docs;
-                          // print(snapshot.data!.docs.first);
-                          // userChatList
-                          //     .map((e) => Message.fromJson(e.data()))
-                          //     .toList();
                             final data = snapshot.data!.docs;
                             userChatList = data
                                 .map((e) => Message.fromJson(e.data()))
                                 .toList();
 
-                            // print(userChatList);
 
                             if (userChatList.isNotEmpty) {
                               return ListView.builder(
@@ -195,10 +184,8 @@ class _ChatScreenState extends State<ChatScreen> {
                   IconButton(
                     onPressed: () async {
                       final ImagePicker picker = ImagePicker();
-                      // Pick an image
                       final List<XFile> imagesList =
                       await picker.pickMultiImage(imageQuality: 80);
-                      //pick multiple images
 
                       for (var i in imagesList) {
                         setState(() {
@@ -219,7 +206,6 @@ class _ChatScreenState extends State<ChatScreen> {
                   IconButton(
                     onPressed: () async {
                       final ImagePicker picker = ImagePicker();
-                      // Pick an image
                       final XFile? image = await picker.pickImage(
                           source: ImageSource.camera, imageQuality: 80);
                       if (image != null) {

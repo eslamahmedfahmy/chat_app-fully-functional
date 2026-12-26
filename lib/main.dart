@@ -10,21 +10,14 @@ import 'package:flutter_notification_channel/notification_importance.dart';
 
 late Size mq;
 void main() async {
-  // SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-  // SystemChrome.setPreferredOrientations(
-  //     [DeviceOrientation.portraitDown, DeviceOrientation.portraitUp]).then(
-  //   (value) {},
-  // );
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
     systemNavigationBarColor: Colors.transparent, // navigation bar color
     statusBarColor: Colors.white, // status bar color
   ));
   WidgetsFlutterBinding.ensureInitialized();
-  // Web has no google-services.json, so it gets the registered web app config.
   await Firebase.initializeApp(
     options: kIsWeb ? DefaultFirebaseOptions.web : null,
   );
-  // The notification channel plugin is Android-only.
   if (!kIsWeb) {
     var result = await FlutterNotificationChannel().registerNotificationChannel(
         description: 'For Showing Message Notification',
@@ -34,30 +27,12 @@ void main() async {
     log('\nNotification Channel Result: $result');
   }
   runApp(const MyApp());
-  // configLoading();
 }
 
-// void configLoading() {
-//   EasyLoading.instance
-//     ..displayDuration = const Duration(milliseconds: 2000)
-//     ..indicatorType = EasyLoadingIndicatorType.fadingCircle
-//     ..loadingStyle = EasyLoadingStyle.dark
-//     ..indicatorSize = 45.0
-//     ..radius = 10.0
-//     ..progressColor = Colors.yellow
-//     ..backgroundColor = Colors.green
-//     ..indicatorColor = Colors.yellow
-//     ..textColor = Colors.yellow
-//     ..maskColor = Colors.blue.withOpacity(0.5)
-//     ..userInteractions = true
-//     ..dismissOnTap = false;
-//   // ..customAnimation = CustomAnimation();
-// }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -80,7 +55,6 @@ class MyApp extends StatelessWidget {
         ),
       ),
       home: const SplashScreen(),
-      // builder: EasyLoading.init(),
     );
   }
 }

@@ -5,7 +5,6 @@ import 'package:chat_app_fully_functional/utils/date_time.dart';
 import 'package:material_ui/material_ui.dart';
 
 
-//Different users profile screens
 class UsersProfileScreen extends StatefulWidget {
   final ChatUser user;
   const UsersProfileScreen({super.key, required this.user});
@@ -18,9 +17,6 @@ class _UsersProfileScreenState extends State<UsersProfileScreen> {
   String? getImage;
   @override
   Widget build(BuildContext context) {
-    // final date = DateTime.fromMillisecondsSinceEpoch(
-    //     int.parse(widget.user.createdAt.toString()),
-    //     isUtc: true);
 
     final size = MediaQuery.of(context).size;
 

@@ -22,18 +22,15 @@ class Apis {
         ));
   }
 
-  //for getting firebase token
   static FirebaseMessaging fMessaging = FirebaseMessaging.instance;
 
   static Future<void> getFirebaseMessagingToken() async {
     await fMessaging.requestPermission();
-    // ignore: deprecated_member_use
     await fMessaging.getToken().then((t) {
       if (t != null) {
         me.pushToken = t;
       }
     });
-    // for handling foreground messages
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       log('Got a message whilst in the foreground!');
       log('Message data: ${message.data}');
@@ -44,7 +41,6 @@ class Apis {
     });
   }
 
-  //Check if user exists or not
   static Future<bool> userExists() async {
     return (await firestore
         .collection("users")
@@ -53,7 +49,6 @@ class Apis {
         .exists;
   }
 
-  //Add user for chat
   static Future<bool> addChatUser(String email) async {
     final data = await firestore
         .collection("users")
@@ -72,7 +67,6 @@ class Apis {
     }
   }
 
-  //for create new user
   static Future<void> createNewUser({
     required String id,
     required String name,
@@ -96,7 +90,6 @@ class Apis {
         .set(chatUser.toJson());
   }
 
-  //Getting all users details
   static Stream<QuerySnapshot<Map<String, dynamic>>> getAllUsers(
       List<String> userId) {
     return firestore
@@ -105,11 +98,9 @@ class Apis {
         whereIn: userId.isEmpty
             ? ['']
             : userId) //because empty list throws an error
-    // .where('id', isNotEqualTo: user.uid)
         .snapshots();
   }
 
-  //get only my users
   static Stream<QuerySnapshot<Map<String, dynamic>>> getMyUsers() {
     return firestore
         .collection("users")
@@ -118,7 +109,6 @@ class Apis {
         .snapshots();
   }
 
-  // for adding an user to my user when first message is send
   static Future<void> sendFirstMessage(
       ChatUser chatUser, String msg, Type type) async {
     await firestore
@@ -129,7 +119,6 @@ class Apis {
         .set({}).then((value) => sendMessage(chatUser, msg, type));
   }
 
-  //Get user information online offline
   static Stream<QuerySnapshot<Map<String, dynamic>>> getUserInfo(
       ChatUser chatUser) {
     return firestore
@@ -150,14 +139,11 @@ class Apis {
   }
 
   static late ChatUser me;
-  // Getting current user info
   static Future<void> currentUserInfo() async {
     await firestore.collection("users").doc(user.uid).get().then((value) async {
       if (value.exists) {
         me = ChatUser.fromJson(value.data()!);
-        //call token
         getFirebaseMessagingToken();
-        //for setting user status to active
         updateActiveStatus(true);
         log('My Data: ${value.data()}');
       } else {
@@ -170,9 +156,7 @@ class Apis {
     });
   }
 
-  // update online or last active status of user
 
-  //update user data
   static Future<void> updateUserProfile() async {
     await firestore.collection("users").doc(user.uid).update({
       "name": me.name,
@@ -180,7 +164,6 @@ class Apis {
     });
   }
 
-//updateUser profile Image
   static Future<void> updateUserProfileImage(File file) async {
     final ext = file.path.split(".").last;
     final ref = storage.ref().child("profileImage/${user.uid}.$ext");
@@ -194,15 +177,11 @@ class Apis {
     });
   }
 
-//Send and Receive messages
-//chats(collection)==>conversationId(doc)==>message(collection)==>message(doc)
 
-//useful for getting conversation id
   static String getConversationId(String id) => user.uid.hashCode <= id.hashCode
       ? '${user.uid}_$id'
       : '${id}_${user.uid}';
 
-  //get All messages
   static Stream<QuerySnapshot<Map<String, dynamic>>> getAllChats(
       ChatUser user) {
     return firestore
@@ -211,7 +190,6 @@ class Apis {
         .snapshots();
   }
 
-  //send message
   static Future<void> sendMessage(
       ChatUser chatUser, String msg, Type type) async {
     final time = DateTime.now().millisecondsSinceEpoch.toString();
@@ -228,7 +206,6 @@ class Apis {
     });
   }
 
-  //update read status of message
   static Future<void> updateMessageReadStatus(Message message) async {
     firestore
         .collection(
@@ -237,7 +214,6 @@ class Apis {
         .update({"read": DateTime.now().millisecondsSinceEpoch.toString()});
   }
 
-  //getting last msg of a specific chat
   static Stream<QuerySnapshot<Map<String, dynamic>>> getLastMsg(ChatUser user) {
     return firestore
         .collection("chats/${getConversationId(user.id.toString())}/messages/")
@@ -258,7 +234,6 @@ class Apis {
     await sendMessage(chatUser, imageUrl, Type.image);
   }
 
-  //delete message
   static Future<void> deleteMessage(Message message) async {
     await firestore
         .collection(

@@ -34,16 +34,11 @@ class _UserProfileState extends State<UserProfile> {
             Icons.logout,
           ),
           onPressed: () async {
-            // Apis.auth =
 
-            // FirebaseAuth.instance.signOut();
             await Apis.updateActiveStatus(false);
             if (!context.mounted) return;
             Apis.showProgressIndicator(context);
             FirebaseAuth.instance.signOut();
-            // await Apis.auth.signOut();
-            // await GoogleSignIn().signOut();
-            // Navigator.pop(context);
 
             Navigator.pushAndRemoveUntil(
               context,
@@ -252,11 +247,9 @@ class _UserProfileState extends State<UserProfile> {
                         fixedSize: Size(200, 100),
                         shape: CircleBorder(),
 
-                        // backgroundColor: Colors.white
                       ),
                       onPressed: () async {
                         final ImagePicker picker = ImagePicker();
-                        // Pick an image
                         final XFile? image =
                         await picker.pickImage(source: ImageSource.gallery);
                         if (image != null) {
@@ -273,17 +266,14 @@ class _UserProfileState extends State<UserProfile> {
                         width: 50,
                       ),
                     ),
-                    // SizedBox(width: 50),
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         fixedSize: Size(200, 100),
                         shape: CircleBorder(),
 
-                        // backgroundColor: Colors.white,
                       ),
                       onPressed: () async {
                         final ImagePicker picker = ImagePicker();
-                        // Pick an image
                         final XFile? image =
                         await picker.pickImage(source: ImageSource.camera);
                         if (image != null) {

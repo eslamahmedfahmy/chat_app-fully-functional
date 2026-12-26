@@ -72,7 +72,6 @@ class _SignUPScreenState extends State<SignUPScreen> {
     }
   }
 
-  //Password validation
   String? passValidation(String? value) {
     if (value == null || value.isEmpty) {
       return " Password is required";

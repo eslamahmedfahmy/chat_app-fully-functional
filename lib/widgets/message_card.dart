@@ -20,8 +20,6 @@ class MessageCard extends StatefulWidget {
 class _MessageCardState extends State<MessageCard> {
   @override
   Widget build(BuildContext context) {
-    // return Text("data");
-    // return Apis.user.uid == widget.msg.formId ? greenMsg() : blueMsg();
     bool isMe = Apis.user.uid == widget.msg.formId;
     return InkWell(
         onLongPress: () {
@@ -90,9 +88,6 @@ class _MessageCardState extends State<MessageCard> {
             ),
           )
               : Container(
-            // constraints: BoxConstraints(
-            //   maxHeight: double.infinity,
-            // ),
               margin: EdgeInsets.all(4),
               padding: EdgeInsets.all(16),
               decoration: BoxDecoration(
@@ -214,7 +209,6 @@ class _MessageCardState extends State<MessageCard> {
                 time: widget.msg.read.toString(),
               ),
 
-              // widget.msg.read.toString(),
               style: TextStyle(
                 fontSize: 12,
                 color: Colors.black87,
@@ -226,7 +220,6 @@ class _MessageCardState extends State<MessageCard> {
     );
   }
 
-  // bottom sheet for modifying message details
   void _showBottomSheet(bool isMe) {
     final mq = MediaQuery.of(context).size;
 
@@ -239,7 +232,6 @@ class _MessageCardState extends State<MessageCard> {
           return ListView(
             shrinkWrap: true,
             children: [
-              //black divider
               Container(
                 height: 4,
                 margin: EdgeInsets.symmetric(
@@ -250,7 +242,6 @@ class _MessageCardState extends State<MessageCard> {
 
               widget.msg.type == Type.text
                   ?
-              //copy option
               _OptionItem(
                   icon: const Icon(Icons.copy_all_rounded,
                       color: Colors.blue, size: 26),
@@ -260,14 +251,12 @@ class _MessageCardState extends State<MessageCard> {
                         ClipboardData(text: widget.msg.msg ?? ''))
                         .then((value) {
                       if (!mounted) return;
-                      //for hiding bottom sheet
                       Navigator.pop(context);
 
                       Dialogues.toast('Text Copied!');
                     });
                   })
                   :
-              //save option
               _OptionItem(
                   icon: const Icon(Icons.download_rounded,
                       color: Colors.blue, size: 26),
@@ -285,7 +274,6 @@ class _MessageCardState extends State<MessageCard> {
                         skipIfExists: false,
                       );
                       if (!mounted) return;
-                      //for hiding bottom sheet
                       Navigator.pop(context);
                       if (result.isSuccess) {
                         Dialogues.successDialogue(
@@ -297,7 +285,6 @@ class _MessageCardState extends State<MessageCard> {
                     }
                   }),
 
-              //separator or divider
               if (isMe)
                 Divider(
                   color: Colors.black54,
@@ -305,19 +292,16 @@ class _MessageCardState extends State<MessageCard> {
                   indent: mq.width * .04,
                 ),
 
-              //edit option
               if (widget.msg.type == Type.text && isMe)
                 _OptionItem(
                     icon: const Icon(Icons.edit, color: Colors.blue, size: 26),
                     name: 'Edit Message',
                     onTap: () {
-                      //for hiding bottom sheet
                       Navigator.pop(context);
 
                       _showMessageUpdateDialog();
                     }),
 
-              //delete option
               if (isMe)
                 _OptionItem(
                     icon: const Icon(Icons.delete_forever,
@@ -326,24 +310,20 @@ class _MessageCardState extends State<MessageCard> {
                     onTap: () async {
                       await Apis.deleteMessage(widget.msg).then((value) {
                         if (!mounted) return;
-                        //for hiding bottom sheet
                         Navigator.pop(context);
                       });
                     }),
 
-              //separator or divider
               Divider(
                 color: Colors.black54,
               ),
 
-              //sent time
               _OptionItem(
                   icon: const Icon(Icons.remove_red_eye, color: Colors.blue),
                   name:
                   'Sent At: ${MyDateUtil.getMessageTime(context: context, time: widget.msg.sent.toString())}',
                   onTap: () {}),
 
-              //read time
               _OptionItem(
                   icon: const Icon(Icons.remove_red_eye, color: Colors.green),
                   name: widget.msg.read!.isEmpty
@@ -355,7 +335,6 @@ class _MessageCardState extends State<MessageCard> {
         });
   }
 
-  //dialog for updating message content
   void _showMessageUpdateDialog() {
     String updatedMsg = widget.msg.msg.toString();
 
@@ -368,7 +347,6 @@ class _MessageCardState extends State<MessageCard> {
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(20)),
 
-          //title
           title: Row(
             children: const [
               Icon(
@@ -380,7 +358,6 @@ class _MessageCardState extends State<MessageCard> {
             ],
           ),
 
-          //content
           content: TextFormField(
             initialValue: updatedMsg,
             maxLines: null,
@@ -390,12 +367,9 @@ class _MessageCardState extends State<MessageCard> {
                     borderRadius: BorderRadius.circular(15))),
           ),
 
-          //actions
           actions: [
-            //cancel button
             MaterialButton(
                 onPressed: () {
-                  //hide alert dialog
                   Navigator.pop(context);
                 },
                 child: const Text(
@@ -403,12 +377,8 @@ class _MessageCardState extends State<MessageCard> {
                   style: TextStyle(color: Colors.blue, fontSize: 16),
                 )),
 
-            //update button
             MaterialButton(
                 onPressed: () {
-                  //hide alert dialog
-                  // Navigator.pop(context);
-                  // APIs.updateMessage(widget.message, updatedMsg);
                 },
                 child: const Text(
                   'Update',
@@ -419,7 +389,6 @@ class _MessageCardState extends State<MessageCard> {
   }
 }
 
-//custom options card (for copy, edit, delete, etc.)
 class _OptionItem extends StatelessWidget {
   final Icon icon;
   final String name;

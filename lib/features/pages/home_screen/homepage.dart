@@ -25,9 +25,6 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
     Apis.currentUserInfo();
-    //for updating user active status according to lifecycle events
-    //resume -- active or online
-    //pause  -- inactive or offline
     SystemChannels.lifecycle.setMessageHandler((message) {
       log('Message: $message');
 
@@ -61,9 +58,6 @@ class _HomePageState extends State<HomePage> {
         },
         child: Scaffold(
           floatingActionButton: FloatingActionButton(
-            // The tap handler belongs on the button itself: a nested IconButton
-            // only receives taps on the icon itself, which makes the button feel
-            // dead everywhere else on its surface.
             onPressed: _addChatUserDialog,
             child: Icon(
               Icons.add_comment,
@@ -134,16 +128,13 @@ class _HomePageState extends State<HomePage> {
             children: [
               Expanded(
                   child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-                    //get id of only known users
                       stream: Apis.getMyUsers(),
                       builder: (context, snapshot) {
                         switch (snapshot.connectionState) {
 
-                        //if data is loading
                           case ConnectionState.waiting:
                           case ConnectionState.none:
                             return Center(child: CircularProgressIndicator());
-                        //if some and all data loaded
                           case ConnectionState.active:
                           case ConnectionState.done:
                             return StreamBuilder<
@@ -153,12 +144,10 @@ class _HomePageState extends State<HomePage> {
                                   .toList()),
                               builder: (context, snapshot) {
                                 switch (snapshot.connectionState) {
-                                //if data is loading
                                   case ConnectionState.waiting:
                                   case ConnectionState.none:
                                     return Center(
                                         child: CircularProgressIndicator());
-                                //if some and all data loaded
                                   case ConnectionState.active:
                                   case ConnectionState.done:
                                     final data = snapshot.data!.docs;
@@ -195,7 +184,6 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  //dialog for Add user
   void _addChatUserDialog() {
     String email = '';
 
@@ -207,7 +195,6 @@ class _HomePageState extends State<HomePage> {
 
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
 
-        //title
         title: Row(
           children: const [
             Icon(
@@ -219,7 +206,6 @@ class _HomePageState extends State<HomePage> {
           ],
         ),
 
-        //content
         content: TextFormField(
           maxLines: null,
           onChanged: (value) => email = value,
@@ -233,12 +219,9 @@ class _HomePageState extends State<HomePage> {
               OutlineInputBorder(borderRadius: BorderRadius.circular(15))),
         ),
 
-        //actions
         actions: [
-          //cancel button
           MaterialButton(
               onPressed: () {
-                //hide alert dialog
                 Navigator.pop(context);
               },
               child: const Text(
@@ -246,7 +229,6 @@ class _HomePageState extends State<HomePage> {
                 style: TextStyle(color: Colors.blue, fontSize: 16),
               )),
 
-          //update button
           MaterialButton(
               onPressed: () async {
                 if (email.isNotEmpty) {
