@@ -88,7 +88,7 @@ Not verified: iOS and desktop builds, push delivery, Google Sign-In, image uploa
 
 ## Author
 
-**Eslam Fahmy** · [LinkedIn](https://www.linkedin.com/in/eslam-ahmed-fahmy-340220202)
+**Eslam Fahmy** · [LinkedIn](https://www.linkedin.com/in/eslamfahmy1)
 
 ## License
 
