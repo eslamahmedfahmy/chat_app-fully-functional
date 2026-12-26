@@ -61,8 +61,6 @@ class _ForgotScreenState extends State<ForgotScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   SizedBox(
-                    // height: MediaQuery.of(context).size.height * 0.4,
-                    // width: MediaQuery.of(context).size.width,
                     child: Image.asset("assets/images/emailsent.png"),
                   ),
                   const SizedBox(
@@ -77,9 +75,6 @@ class _ForgotScreenState extends State<ForgotScreen> {
                       hintStyle: TextStyle(color: Colors.black),
                       prefixIcon: Icon(Icons.email),
                     ),
-                    // onChanged: (String value) {
-                    //   email = value;
-                    // },
                     validator:
                     RequiredValidator(errorText: "Email is required").call,
                   ),

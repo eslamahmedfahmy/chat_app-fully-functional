@@ -12,7 +12,6 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     setState(() {});
-    // TODO: implement initState
     super.initState();
     Future.delayed(Duration(seconds: 2), () {
       setState(() {});
@@ -25,28 +24,6 @@ if (!mounted) return;
       );
     });
 
-    // if (FirebaseAuth.instance.currentUser != null) {
-    //   print("user true");
-    //   SchedulerBinding.instance.addPostFrameCallback((_) {
-    //     Navigator.of(context).pushAndRemoveUntil(
-    //         MaterialPageRoute(
-    //           builder: (context) => HomePage(),
-    //         ),
-    //         (Route<dynamic> route) => false);
-    //   });
-    // } else {
-    //   print("user false");
-    //   Future.delayed(Duration(seconds: 2), () {
-    //     setState(() {});
-    //     SchedulerBinding.instance.addPostFrameCallback((_) {
-    //       Navigator.of(context).pushReplacement(
-    //         MaterialPageRoute(
-    //           builder: (context) => LoginScreen(),
-    //         ),
-    //       );
-    //     });
-    //   });
-    // }
   }
 
   @override

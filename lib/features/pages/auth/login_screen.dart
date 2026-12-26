@@ -59,7 +59,6 @@ class _LoginScreenState extends State<LoginScreen> {
         Dialogues.errorDialogue(context, e.message ?? e.code);
       }
     }
-    // } else {}
   }
 
   String? passValidation(String? value) {
@@ -77,9 +76,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Timer? _timer;
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-    // checkIfLogin();
     LoginPrefs.readEmail().then((saved) {
       if (mounted && saved != null && email.text.isEmpty) email.text = saved;
     });
@@ -106,7 +103,6 @@ class _LoginScreenState extends State<LoginScreen> {
   static bool _googleSignInReady = false;
 
   Future<UserCredential> signInWithGoogle() async {
-    // google_sign_in 7.x: initialize once, then authenticate
     final googleSignIn = GoogleSignIn.instance;
     if (!_googleSignInReady) {
       await googleSignIn.initialize();
@@ -114,15 +110,12 @@ class _LoginScreenState extends State<LoginScreen> {
     }
     final GoogleSignInAccount googleUser = await googleSignIn.authenticate();
 
-    // Obtain the auth details from the request (v7 only returns an idToken)
     final GoogleSignInAuthentication googleAuth = googleUser.authentication;
 
-    // Create a new credential
     final credential = GoogleAuthProvider.credential(
       idToken: googleAuth.idToken,
     );
 
-    // Once signed in, return the UserCredential
     return await Apis.auth.signInWithCredential(credential);
   }
 

@@ -2,12 +2,10 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MyDateUtil {
-  // for getting formatted time from milliSecondsSinceEpochs String
   static String getFormattedTime({
     required BuildContext context,
     required String time,
   }) {
-    // Input string contains non-numeric characters
     ///changes the data
 
     if (time.isEmpty) {
@@ -19,7 +17,6 @@ class MyDateUtil {
     }
   }
 
-  //GET LAST MSG TIME
   static String getLastMessageTime(
       {required BuildContext context,
         required String time,
@@ -38,7 +35,6 @@ class MyDateUtil {
         : '${sent.day} ${_getMonth(sent)}';
   }
 
-  // for getting formatted time for sent & read
   static String getMessageTime(
       {required BuildContext context, required String time}) {
     final DateTime sent = DateTime.fromMillisecondsSinceEpoch(int.parse(time));
@@ -56,12 +52,10 @@ class MyDateUtil {
         : '$formattedTime - ${sent.day} ${_getMonth(sent)} ${sent.year}';
   }
 
-  //get formatted last active time of user in chat screen
   static String getLastActiveTime(
       {required BuildContext context, required String lastActive}) {
     final int i = int.tryParse(lastActive) ?? -1;
 
-    //if time is not available then return below statement
     if (i == -1) return 'Last seen not available';
 
     DateTime time = DateTime.fromMillisecondsSinceEpoch(i);
@@ -83,6 +77,5 @@ class MyDateUtil {
     return 'Last seen on ${time.day} $month on $formattedTime';
   }
 
-  // short English month name ("Jan", "Feb", ...)
   static String _getMonth(DateTime date) => DateFormat.MMM('en_US').format(date);
 }
