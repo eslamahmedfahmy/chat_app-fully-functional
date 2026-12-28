@@ -79,7 +79,7 @@ class Apis {
     final time = DateTime.now().microsecondsSinceEpoch.toString();
     final chatUser = ChatUser(
         id: id,
-        about: "Let,s Start Chit Chat",
+        about: "Let,s Start Chat App",
         email: email,
         name: name,
         createdAt: time,

@@ -45,7 +45,7 @@ if (!mounted) return;
             ),
             Image.asset("assets/images/chat.png"),
             Text(
-              "Let,s\nChit Chat\nTogether",
+              "Let,s\nChat App\nTogether",
               style: TextStyle(
                 fontSize: 50,
                 color: Colors.white,

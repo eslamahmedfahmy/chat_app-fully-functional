@@ -89,7 +89,7 @@ class _HomePageState extends State<HomePage> {
               },
             )
                 : Text(
-              "Chit Chat",
+              "Chat App",
               style: TextStyle(
                 fontSize: 20.0,
                 color: Colors.black,
