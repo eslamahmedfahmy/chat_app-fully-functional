@@ -270,7 +270,7 @@ class _MessageCardState extends State<MessageCard> {
                         await file.readAsBytes(),
                         fileName:
                             'chit_chat_${DateTime.now().millisecondsSinceEpoch}.jpg',
-                        albumPath: 'Pictures/Chit Chat',
+                        albumPath: 'Pictures/Chat App',
                         skipIfExists: false,
                       );
                       if (!mounted) return;
